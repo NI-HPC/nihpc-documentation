@@ -1,4 +1,9 @@
 site_name: NIHPC Documentation
+site_url: https://ni-hpc.github.io/nihpc-documentation/
+repo_url: https://github.com/NI-HPC/nihpc-documentation
+repo_name: NI-HPC/nihpc-documentation
+edit_uri: edit/main/docs/
+
 nav:
     - 'index.md'
     - 'Kelvin2 Overview.md'
@@ -11,6 +16,15 @@ nav:
     - 'McClayRDS.md'
     - 'Green HPC.md'
     - 'Benchmarks.md'
+
+# Fail the build (in CI, via --strict) on broken internal links and anchors
+validation:
+  links:
+    not_found: warn
+    anchors: warn
+    absolute_links: info
+    unrecognized_links: info
+
 theme:
   name: material
   features:
@@ -21,17 +35,23 @@ theme:
     - search.suggest
     - search.highlight
     - content.tabs.link
-    - content.code.annotation
+    - content.code.annotate
     - content.code.copy
+    - content.action.edit
+    - content.action.view
   language: en
   palette:
-  - scheme: slates
-    primary: red
+    # "slates" (the previous value) is not a valid scheme, so the live site
+    # has been rendering with the default light scheme. Keep that look; change
+    # to "slate" here if a dark theme is wanted.
+    - scheme: default
+      primary: red
 
-    extra:
-    social:
-    - icon: fontawesome/brands/twitter
-      link: https://twitter.com/home
+extra:
+  social:
+    - icon: fontawesome/solid/globe
+      link: https://www.ni-hpc.ac.uk/
+      name: NI-HPC website
 
 markdown_extensions:
   - pymdownx.betterem
@@ -45,14 +65,14 @@ markdown_extensions:
       generic: true
   - footnotes
   - pymdownx.details
-  - pymdownx.superfences
   - pymdownx.mark
   - attr_list
-  - pymdownx.emoji:
+  - pymdownx.emoji
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
           class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
 
 extra_javascript:
   - javascripts/mathjax.js

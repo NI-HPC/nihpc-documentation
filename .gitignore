@@ -127,3 +127,7 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+# Local virtual environments and build output
+env_mkdocs/
+site/

@@ -30,7 +30,7 @@ If you are a QUB user **and** you are connecting from inside the QUB network (ei
 
 ### Access from outside the QUB network
 
-If you are outside the QUB network you can only connect to Kelvin2 using an SSH key pair. This steps required are as follows:
+If you are outside the QUB network you can only connect to Kelvin2 using an SSH key pair. The steps required are as follows:
 
 1. Generate an SSH key pair (and passphrase) on your machine
 1. Copy the public SSH key to Kelvin2.
@@ -124,7 +124,7 @@ After this initial set-up process is complete, you can connect to Kelvin2 as fol
 
 To enhance the security of your Kelvin2 account, you are now requested to enable Multi-Factor Authentication (MFA). This involves a one-time activation process and then entering the verification code provided by your authenticator application on your mobile device (e.g. Microsoft Authenticator) every time you connect.
 
-For a step by step guide on how to set up MFA, Please see our [set up video.](https://www.youtube.com/watch?v=s_ikzufVRgw)
+For a step by step guide on how to set up MFA, please see our [set up video.](https://www.youtube.com/watch?v=s_ikzufVRgw)
 
 #### Enabling Multi-Factor Authentication
 
@@ -143,7 +143,7 @@ To enable Multi-Factor Authentication (MFA):
 
 
 ### Warnings when reconnecting to Kelvin2
-When connecting to Kelvin2 you will be directed to one of four login nodes. Depending on your local settings, you may receive a warning on your terminal when you are directed to a login node that you have not connected to before:
+When connecting to Kelvin2 you will be directed to one of several login nodes. Depending on your local settings, you may receive a warning on your terminal when you are directed to a login node that you have not connected to before:
 ```
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 @       WARNING: POSSIBLE DNS SPOOFING DETECTED!          @
@@ -160,7 +160,17 @@ IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!
 Someone could be eavesdropping on you right now (man-in-the-middle attack)!
 It is also possible that a host key has just been changed.
 ```
-To prevent this warning, navigate to the `known_hosts` file on your local computer (default for linux is `~/.ssh/known_hosts` and paste the following lines:
+All Kelvin2 login nodes share the same host key, so this warning normally appears only because your computer has not yet recorded that key against the address of the login node you reached. The genuine Kelvin2 host key has this fingerprint:
+
+```
+ECDSA SHA256:6L1dDVcTqi2Mm1vf0m06vb7q3w2cSlqB59VswAkAv3g
+```
+
+!!! danger "Check the fingerprint before you continue"
+
+    Your SSH client shows the fingerprint of the key the server presented. If it does **not** match the fingerprint above, do not connect, do not enter your password or passphrase, and [contact us](https://www.ni-hpc.ac.uk/contact/){target=_blank}.
+
+If the fingerprint matches, you can stop the warning from reappearing by adding the following lines to the `known_hosts` file on your local computer (on Linux and macOS this is `~/.ssh/known_hosts`; on Windows it is `C:\Users\<username>\.ssh\known_hosts`):
 ```
 kelvin2.qub.ac.uk,143.117.27.19 ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBOpr/Rr+2UUve4tQPVnpEc383LCNG4El2hgmnmgN15aDm5XpE3l6qjJ4fpiOaVe386bU+79FPnG1HURvulmZocU=
 kelvin2.qub.ac.uk,143.117.27.20 ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBOpr/Rr+2UUve4tQPVnpEc383LCNG4El2hgmnmgN15aDm5XpE3l6qjJ4fpiOaVe386bU+79FPnG1HURvulmZocU=
@@ -171,7 +181,7 @@ kelvin2.qub.ac.uk,143.117.27.51 ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAy
 
 ## Connecting to Kelvin2 using SSH clients
 
-For Windows users, the recommended way to connect to Kelvin-2 is via a SSH client. The two most popular options are MobaXterm and PuTTY.
+For Windows users, the recommended way to connect to Kelvin2 is via a SSH client. The two most popular options are MobaXterm and PuTTY.
 
 ### MobaXterm
 
@@ -191,16 +201,16 @@ For Windows users, the recommended way to connect to Kelvin-2 is via a SSH clien
 
 1. On the "SSH" screen, fill the following fields:
     - Remote host: `kelvin2.qub.ac.uk` from inside the QUB network, or `login.kelvin.alces.network` from outside the QUB network.
-    - Tick "Specify username", and fill the box with your Kelvin-2 username.
+    - Tick "Specify username", and fill the box with your Kelvin2 username.
     - Port: `22` from inside the QUB network, or `55890` from outside the QUB network.
 
     ![MobaXTerm SSH screen](assets/MobaXTerm3.png)
 
 1. Click on "Advanced SSH settings" screen and fill the following fields:
 
-    - Tick "X11-Forwarding". This will allow to open graphical applications.
+    - Tick "X11-Forwarding". This will allow you to open graphical applications.
     - For the "SSH-browser type", select "SCP (Enhanced Speed)"
-    - Only if you are connecting from ouside the QUB campus, tick "Use private key". Then click on the document icon on the right of the box, and select your private key file `my-kelvin-key`.
+    - Only if you are connecting from outside the QUB campus, tick "Use private key". Then click on the document icon on the right of the box, and select your private key file `my-kelvin-key`.
     - Click the "OK" box on the bottom of the Window.
 
     The session will be stored for future use, and it will appear on the left part of the initial MobaXTerm window, under the tab "Sessions". To connect again, just click on the session.
@@ -215,9 +225,9 @@ For Windows users, the recommended way to connect to Kelvin-2 is via a SSH clien
 PuTTY can be installed from the Microsoft store, or 
 [downloaded from the web](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html){target=_blank}.
 
-To use PuTTy as a remote SSH client, the configuration is similar to MobaXterm. To begin, you will need to configure a session:
+To use PuTTY as a remote SSH client, the configuration is similar to MobaXterm. To begin, you will need to configure a session:
 
-If you are connecting from outside the QUB campus, you must convert the private key `my-kelvin-key` to the PuTTy Private Key format `.ppk`. To do so, you need to open the component "PuTTygen", and follow the steps
+If you are connecting from outside the QUB campus, you must convert the private key `my-kelvin-key` to the PuTTY Private Key format `.ppk`. To do so, you need to open the component "PuTTYgen", and follow the steps
 
 1. Click on "Actions - Load an existing private key file - Load".
 
@@ -227,7 +237,7 @@ If you are connecting from outside the QUB campus, you must convert the private 
 
 Select "Save private key", and save it under the name `my-kelvin-key.ppk`.
 
-Now, you can configure your session in PuTTy, following the steps:
+Now, you can configure your session in PuTTY, following the steps:
 
 1. On the initial window, fill the fields:
 
@@ -238,7 +248,7 @@ Now, you can configure your session in PuTTy, following the steps:
 
       ![PuTTY Session](assets/PuTTy1.png)
 
-1. Now click on the tab "Connection - SSH - X11". Tick on "Enable X11 forwarding", this will allow to open graphical applications.
+1. Now click on the tab "Connection - SSH - X11". Tick on "Enable X11 forwarding", this will allow you to open graphical applications.
 
     ![PuTTY X11](assets/PuTTy2.png)
 

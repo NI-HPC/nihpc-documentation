@@ -4,7 +4,7 @@ This page contains benchmarking results for the Kelvin2 system.
 
 ## Intel Data Center GPU Max 1100
 
-This section shows the results of a performance comparison between Intel and NVidia GPUs on the Kelvin2 HPC system. The training scripts may be found [here](https://github.com/stevencousens/kelvin2-gpu-performance-tests){target=_blank}
+This section compares the Intel Data Center GPU Max 1100 (labelled I1100 in the plots) with the NVIDIA V100, A100 and H100 GPUs on Kelvin2. The training scripts may be found [here](https://github.com/stevencousens/kelvin2-gpu-performance-tests){target=_blank}
 
 ### Benchmark 1: Matrix Multiply (PyTorch)
 
@@ -15,9 +15,13 @@ This section shows the results of a performance comparison between Intel and NVi
 
 #### Results
 
-<img src="/nihpc-documentation/assets/benchmarking/matmul-results-1.png"
-     alt="Matrix Multiply Results"
-     style="height:600px;">
+![Matrix Multiply Results](assets/benchmarking/matmul-results-1.png){ style="height:600px;" }
+
+| Precision | V100 | A100 | H100 | Max 1100 |
+|-|-|-|-|-|
+| FP16 (TFLOPS) | 93.86 | 267.86 | 785.34 | 215.94 |
+| FP32 (TFLOPS) | 13.85 | 19.06 | 51.73 | 22.10 |
+| FP64 (TFLOPS) | 6.96 | 19.35 | 55.44 | 14.90 |
 
 ### Benchmark 2: Convolutional Neural Network (PyTorch)
 
@@ -30,9 +34,7 @@ This section shows the results of a performance comparison between Intel and NVi
 
 #### Results
 
-<img src="/nihpc-documentation/assets/benchmarking/cnn-results-1.png"
-     alt="CNN Results"
-     style="height:300px;">
+![CNN Results](assets/benchmarking/cnn-results-1.png){ style="height:300px;" }
 
 ### Benchmark 3: Molecular Dynamics Simulation (GROMACS)
 
@@ -43,12 +45,11 @@ This section shows the results of a performance comparison between Intel and NVi
 
 #### Results
 
-<img src="/nihpc-documentation/assets/benchmarking/gromacs-results-1.png"
-     alt="GROMACS BenchPEP-h results"
-     style="height:300px;">
+![GROMACS BenchPEP-h results](assets/benchmarking/gromacs-results-1.png){ style="height:300px;" }
 
-## AMD Mi300x
-This section shows the results of a performance comparison between Intel and NVidia GPUs on the Kelvin2 HPC system.
+## AMD MI300X
+
+This section compares the AMD Instinct MI300X with the NVIDIA V100, A100 and H100 GPUs on Kelvin2.
 
 ### Benchmark 1: Molecular Dynamics Simulation (GROMACS)
 
@@ -59,11 +60,9 @@ This section shows the results of a performance comparison between Intel and NVi
 
 #### Results
 
-- Notice the speedup from using Gromac's threaded MPI to the full MPI implementation
+- Notice the speedup from using GROMACS's thread-MPI to the full MPI implementation
   
-<img src="/nihpc-documentation/assets/benchmarking/Screenshot 2026-05-05 at 12.23.39.png"
-     alt="GROMACS BenchPEP-h results"
-     style="height:500px;">
+![GROMACS BenchPEP-h results](assets/benchmarking/Screenshot%202026-05-05%20at%2012.23.39.png){ style="height:500px;" }
 
 ### Benchmark 2: NAMD
 
@@ -74,6 +73,4 @@ This section shows the results of a performance comparison between Intel and NVi
 
 #### Results
 
-<img src="/nihpc-documentation/assets/benchmarking/Screenshot 2026-05-05 at 12.24.11.png"
-     alt="GROMACS BenchPEP-h results"
-     style="height:300px;">
+![NAMD STMV benchmark results](assets/benchmarking/Screenshot%202026-05-05%20at%2012.24.11.png){ style="height:300px;" }
