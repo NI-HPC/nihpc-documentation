@@ -149,7 +149,7 @@ apps/anaconda3/2024.10/bin
     When installing packages with Anaconda, it is critical to perform the installation on a node with the appropriate hardware in place. 
     For example, if you intend to run your code using a GPU device, but install that code (or its dependencies) using a node without one, the GPU device may not being recognised at runtime.  
     This may result in your program crashing, or instead run in the CPU cores by default. 
-    In the latter case, your jobs may take significantly longer to complete and also would also cause the requested GPU resources to be sitting idle and unavailable to other users.
+    In the latter case, your jobs may take significantly longer to complete and would also cause the requested GPU resources to be sitting idle and unavailable to other users.
 
 
 ??? note "Complexities in installing packages with Python and Anaconda"
@@ -253,7 +253,7 @@ apps/anaconda3/2024.10/bin
     ```
 
     The apparent simplicity of above instructions hides some complexities. 
-    For example, the declaration of the "PATH" environment variable in line 4 may be neccesary when PyPi/pip is combined with Anaconda, 
+    For example, the declaration of the "PATH" environment variable in line 4 may be necessary when PyPi/pip is combined with Anaconda, 
     as some of the installed packages may still be missing after installation, unexpectedly. 
     Also, in line 6, Python's version 3.10 was installed as Bindsnet most recent version at this moment seems not to be compatible with older Python versions.
 
@@ -365,7 +365,7 @@ apps/anaconda3/2024.10/bin
     ```
 
     Jupyter notebook has to run in a compute node. That is why first need to allocate a compute node with `srun` command as shown in line 1 or 2 for a GPU or CPU node. 
-    Here, the server is lauched in line 5. Some critical output is printer, mainly the IP and port number, which should be annotated for using later to create the tunnel.
+    Here, the server is launched in line 5. Some critical output is printed, mainly the IP and port number, which should be annotated for using later to create the tunnel.
 
     For the last part, open a local terminal in the user's PC/laptop, and enter the following instructions:
 
@@ -376,7 +376,7 @@ apps/anaconda3/2024.10/bin
     This establishes the tunnel using `ssh` command, where it has been assumed that the IP and port number annotated above are "10.10.15.3" and "8888", respectively.
 
     If not errors are reported during the execution of these commands, and the terminal looks like hanging out, then everything is ok, 
-    and the last step is to open a local browser and enter the adress "http://127.0.0.1 ...", which must have been shown in the output when the server connection was created.
+    and the last step is to open a local browser and enter the address "http://127.0.0.1 ...", which must have been shown in the output when the server connection was created.
 
 
 ## **Ansys**
@@ -754,7 +754,7 @@ apps/python3/3.12.4/gcc-14.1.0
     reportseff -u $USER
     ```
 
-    Reportseff is a very usefull tool to monitor the efficient utilization of cluster resources (time, RAM, CPU/GPU) that may be critical for your work. It should be used in addition to `sacct` command, because it helps to optimize your jobs which may translates on significantly lower queue times. For instance, the reportseff's outcome below shows some job statistics (greed/red colour codes highlight good/poor resources utilization) for selected jobs.
+    Reportseff is a very useful tool to monitor the efficient utilization of cluster resources (time, RAM, CPU/GPU) that may be critical for your work. It should be used in addition to `sacct` command, because it helps to optimize your jobs which may translates on significantly lower queue times. For instance, the reportseff's outcome below shows some job statistics (green/red colour codes highlight good/poor resources utilization) for selected jobs.
 
     ![Image title](assets/reportseff.png){ width="500" }
 
@@ -794,7 +794,7 @@ apps/R/4.4.1/gcc-14.1.0+openblas-0.3.27
     > quit()
     ```
 
-    In line 1, a compute node is requested to perform packages installation and work with R. Do not use login nodes to perform these operations. Lines 2-3 create the needed R's library folder. If they are not created, environment initialization may fail to be setup correctly. This operation needs to be done only one time at the very beginning of your R utilization in Kelvin2. It is neccesary to create ".Renviron" in the home folder which is guaranteed in line 4. Then, the ".Renviron" file is prepared in line 5-8. Notice, in line 8, this file must end with a newline character. If not, the instruction in the last line will be ignored without warning nor error. The environment file is also setup once, or every time the user wish to change the default install and library folders. Once the R's module is loaded and R is lauched in lines 9-10, the test of running the R's function `.libPaths()` must show correctly the new library path (line 11).
+    In line 1, a compute node is requested to perform packages installation and work with R. Do not use login nodes to perform these operations. Lines 2-3 create the needed R's library folder. If they are not created, environment initialization may fail to be setup correctly. This operation needs to be done only one time at the very beginning of your R utilization in Kelvin2. It is necessary to create ".Renviron" in the home folder which is guaranteed in line 4. Then, the ".Renviron" file is prepared in line 5-8. Notice, in line 8, this file must end with a newline character. If not, the instruction in the last line will be ignored without warning nor error. The environment file is also setup once, or every time the user wish to change the default install and library folders. Once the R's module is loaded and R is launched in lines 9-10, the test of running the R's function `.libPaths()` must show correctly the new library path (line 11).
 
 ### Usage examples
 
@@ -822,7 +822,7 @@ apps/R/4.4.1/gcc-14.1.0+openblas-0.3.27
 
 ## **Singularity**
 
-In Kelvin-2, we use Singularity to run containers. The main advantage of Singularity is that it does not require root privileges to install the containers. Because of that, it is the most commonly used container in HPC systems.
+In Kelvin2, we use Singularity to run containers. The main advantage of Singularity is that it does not require root privileges to install the containers. Because of that, it is the most commonly used container in HPC systems.
 
 ### Installed versions
 
@@ -835,7 +835,7 @@ In Kelvin-2, we use Singularity to run containers. The main advantage of Singula
 
 ### Usage examples
 
-More detail about using singularity and containers on Kelvin-2 can be found in the [online seminar](https://gitlab.qub.ac.uk/qub_hpc/applications/-/tree/master/Singularity%20Seminar)
+More detail about using singularity and containers on Kelvin2 can be found in the [online seminar](https://gitlab.qub.ac.uk/qub_hpc/applications/-/tree/master/Singularity%20Seminar)
 
 ??? example "Running a Docker image on Singularity"
 
@@ -874,7 +874,7 @@ More detail about using singularity and containers on Kelvin-2 can be found in t
 
     *Create the tarball from a Docker image*
 
-    These steps should be done in your local computer, where you have docker. Once you create the tarball, you have to copy it to Kelvin-2 and create the Singularity image in Kelvin-2.
+    These steps should be done in your local computer, where you have docker. Once you create the tarball, you have to copy it to Kelvin2 and create the Singularity image in Kelvin2.
 
     ```bash
     <my_local_machine>$ docker save mydockerimage -o mytarball.tar

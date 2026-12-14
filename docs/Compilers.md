@@ -1,7 +1,7 @@
 # Compilers
 
-Kelvin-2 has a large set of compilers and libraries for those users who compile their own self-programmed applications.
-We hardly recommend avoiding the system compilers, and to use those ones which are installed as modules. Modules for compilers as flagged in general as
+Kelvin2 has a large set of compilers and libraries for those users who compile their own self-programmed applications.
+We strongly recommend avoiding the system compilers and using the ones installed as modules. Compiler modules are generally named as
 
     compilers/<name>/<version>
 
@@ -12,9 +12,9 @@ And libraries
 where <compiler> states the compiler and version that it was compiled with, and in some cases, other libraries as dependencies.
 If you are going to use a precompiled library, be sure to use for your application the same compiler and version that the particular library was compiled with.
 
-## ***Compilers available on Kelvin-2***
+## ***Compilers available on Kelvin2***
 
-On Kelvin-2, for usual programming languages as C, C++, or Fortran, we recommend using the GNU compiling suite. It is well tested, and it is currently the fastest for AMD systems. 
+On Kelvin2, for usual programming languages as C, C++, or Fortran, we recommend using the GNU compiling suite. It is well tested, and it is currently the fastest for AMD systems. 
 It is also a universal compiling suite, so any code will compile with it.
 
     compilers/gcc/10.3.0
@@ -23,7 +23,7 @@ It is also a universal compiling suite, so any code will compile with it.
     compilers/gcc/14.1.0
     compilers/gcc/system *default*
 
-Other compilers installed in Kelvin-2 are Clang (as part of library llvm), Nvidia nvhpc (only in Nvidia GPU nodes), AMD-Rocm (Only AMD GPU nodes).
+Other compilers installed in Kelvin2 are Clang (as part of library llvm), Nvidia nvhpc (only in Nvidia GPU nodes), AMD-Rocm (Only AMD GPU nodes).
 
     libs/llvm/15.0.3
     libs/llvm/17.0.1
@@ -38,12 +38,12 @@ Other compilers installed in Kelvin-2 are Clang (as part of library llvm), Nvidi
     amd-rocm/rocm-6.2.0
     amd-rocm/rocm-6.3.3
 
-In consistence with the general practice, jobs must not be run into the login nodes, and that includes compilation. 
+Consistent with general practice, jobs must not be run into the login nodes, and that includes compilation. 
 The compilers check the hardware of the node where they are working, and they produce an executable adapted to the architecture of the node. 
 Login nodes have different architecture than compute nodes, so an application compiled in the login nodes will likely not work in the compute nodes.
 
 To compile, an interactive session should be opened in a compute node. 
-All the compute nodes in Kelvin-2 have the same architecture, so in general it does not matter in which one of them the compilation is performed. 
+All the compute nodes in Kelvin2 have the same architecture, so in general it does not matter in which one of them the compilation is performed. 
 High-memory nodes have more RAM memory, but the model of the RAM and the processors are the same as the standard nodes, 
 so a program compiled in the standard nodes will work in the high-memory nodes.
 
@@ -79,7 +79,7 @@ Compile and execute
 
 - OpenMP
 
- All the compilers have integrated the libraries to execute in parallel using the Open Multi Processor protocol.
+ All the compilers have integrated the libraries to execute in parallel using the Open Multi-Processing (OpenMP) API.
  In the case of the GNU compiler, the OpenMP protocol is activated just adding the flag
 
      -fopenmp
@@ -126,15 +126,15 @@ Compile and execute
 
 - MPI
 
- To compile using the Message Passing Interface protocol, in Kelvin-2 it is necessary to load the modules for those libraries and change the compiling commands.
- The modules that activate the MPI libraries are flagged in Kelvin-2 as
+ To compile using the Message Passing Interface protocol, in Kelvin2 it is necessary to load the modules for those libraries and change the compiling commands.
+ The modules that activate the MPI libraries are flagged in Kelvin2 as
 
      mpi/<name>/<version>/<compiler>
 
  where <compiler> points the compiler and version that the MPI libraries were compiled with.
  This is important for compatibility of the compilations, it should be used the same compiler for the application than the one that was used to compile the MPI libraries.
 
- The available MPI implementations on Kelvin-2 are
+ The available MPI implementations on Kelvin2 are
 
     mpi/openmpi/4.1.6/gcc-8.5.0
     mpi/openmpi/5.0.3/gcc-13.2.0+nvidia-cuda-12.8.0
@@ -147,8 +147,8 @@ Compile and execute
     mpi/mvapich2/2.3.5/gdr
     mpi/mvapich2/2.3.5/gdr+slurm
 
- We hardly recommend using the OpenMPI compiling suite, it has been widely tested, and it works stable on Kelvin-2.
- The MPICh suite has not been so deeply tested, and it is not guaranteed that applications compiled with it will work on Kelvin-2.
+ We strongly recommend using the OpenMPI compiling suite, it has been widely tested, and it works stable on Kelvin2.
+ The MPICH suite has not been so deeply tested, and it is not guaranteed that applications compiled with it will work on Kelvin2.
  If you decide to use the MPICh suite, be sure to test your application before using it for production.
 
  To compile using MPI, the compiling commands should be changed.
@@ -238,7 +238,7 @@ Compile and execute
  The compiler will use the available hardware resources at that time to optimize the acceleration of the marked regions of the code as "OpenACC",
  multiple-CPUs or GPUs will be allocated by the compiler for the execution, the user does not need to specify the resources at the time of the execution.
 
- OpenACC is a feature of the Nvidia compiler. On Kelvin-2, it will work only on the GPU nodes.
+ OpenACC is a feature of the Nvidia compiler. On Kelvin2, it will work only on the GPU nodes.
  If you want the compiler to take advantage of the GPU accelerators, you must allocate a GPU resource when you compile the code, preferably an A100 GPU.
 
  More information about OpenACC, including pdf user guides can be found in the web site </br>
@@ -282,7 +282,7 @@ Compile and execute
 
 ### Nvidia and AMD GPUs
 
-To compile a program designed to work on the Graphical Processing Units of Kelvin-2, it is essential that it is compiled in a GPU node, so the queue "k2-gpu-interactive" must be allocated.
+To compile a program designed to work on the Graphical Processing Units of Kelvin2, it is essential that it is compiled in a GPU node, so the queue "k2-gpu-interactive" must be allocated.
 For backwards compatibility, the program must be compiled in the latest model of GPU present in the machine, in the example case, the Nvidia H100 GPUs.
 So, when allocating the interactive session to carry out the compilation, the resource H100 should be allocated with the flag
 
@@ -291,7 +291,7 @@ So, when allocating the interactive session to carry out the compilation, the re
 During the last years, the popularity of the specific GPU-focused programming languages, such as CUDA, has decreased.
 This is due to the publicly-available libraries have become more and more complete, and practically any mathematical operation that can benefit of the acceleration advantages of a GPU is present on those libraries.
 Some examples are "cublas" for linear-algebra operations, and "cufft" for Fourier transforms.
-Most of the libraries designed to work in the GPUs of Kelvin-2 can be found in the module for the Nvidia CUDA drivers:
+Most of the libraries designed to work in the GPUs of Kelvin2 can be found in the module for the Nvidia CUDA drivers:
 
     libs/nvidia-cuda/11.0.3/bin
     libs/nvidia-cuda/11.1.1/bin
@@ -306,7 +306,7 @@ Or for AMD ROCM codes
     amd-rocm/rocm-6.2.0
     amd-rocm/rocm-6.3.3
 
-These libraries can be including in the executables, as usual adding the flag "-l" to the compilation command, for example
+These libraries can be included in the executables, as usual adding the flag "-l" to the compilation command, for example
 
     gcc <flags> -lcublas -lcufft -o my_executable.x my_GPU_program.c
 
@@ -328,7 +328,7 @@ And for AMD-ROCM
     amd-rocm/rocm-6.2.0
     amd-rocm/rocm-6.3.3
 
-This compilers can recognise the sections of the code in an intelligent way, so there is no need of more flags to point that it includes CUDA or HIP routines.
+These compilers can recognise the sections of the code in an intelligent way, so there is no need of more flags to point that it includes CUDA or HIP routines.
 To compile with Nvidia or ROCM compiler, just use its usual commands
 
     nvc <flags> -o my_executable.x my_CUDA_C_program.cu

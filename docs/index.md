@@ -12,7 +12,7 @@ Northern Ireland High Performance Computing (NI-HPC) Centre Acceptable Use Polic
 
 ### **1. Introduction**
 
-This Acceptable Use Policy (AUP) sets forth the terms and conditions under which users are granted access to the Kelvin-2 system based at the NI-HPC Centre at Queen’s University Belfast. The NI-HPC service is provided to support academic research and teaching activities. All users must adhere to this policy to ensure the service remains secure, efficient, and equitable for all. 
+This Acceptable Use Policy (AUP) sets forth the terms and conditions under which users are granted access to the Kelvin2 system based at the NI-HPC Centre at Queen’s University Belfast. The NI-HPC service is provided to support academic research and teaching activities. All users must adhere to this policy to ensure the service remains secure, efficient, and equitable for all. 
 
 ### **2. Scope** 
 

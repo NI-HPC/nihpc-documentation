@@ -93,7 +93,7 @@
 - **Server:** Dell PowerEdge R760xa
 - **CPU:** 2x Intel(R) Xeon(R) Gold 6438Y+ Processor
 - **Sockets:Cores:Threads:** 2:64:1
-- **Memory:** 500Gb
+- **Memory:** 500GB
 - **NUMA domains:** 8
 - **GPU:** 4x Ponte Vecchio XT (1 Tile) Data Center GPU Max 1100
 - **SLURM partitions:** k2-gpu-intel, k2-gpu-interactive, k2-epsrc-gpu-intel
@@ -193,6 +193,6 @@
 - **Server:** ProLiant DL360 Gen10
 - **CPU:** 2x Intel Xeon Gold 6130 CPU @ 2.10GHz
 - **Sockets:Cores:Threads:** 2:16:1
-- **Memory:** 768TiB
+- **Memory:** 768GiB
 - **NUMA domains:** 2
 - **SLURM partitions:** himem

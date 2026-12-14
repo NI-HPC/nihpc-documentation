@@ -82,7 +82,7 @@ Click the following steps to expand:
       ```bash
       [<username>@login1 [kelvin2] ~]$squeue -u <username>
       ```
-    - If you were quick typing the above command, your may see your job status as Running (R) or Pending (PD). If you do not see your job in your queue it means your job is already complete. 
+    - If you were quick typing the above command, you may see your job status as Running (R) or Pending (PD). If you do not see your job in your queue it means your job is already complete. 
 
 ??? info "5. View output of job"
 
@@ -91,7 +91,7 @@ Click the following steps to expand:
         [<username>@login1 [kelvin2] ~]$ cat hello-world-job.output
         hello world! I am running on node167
       ```
-    - You have now successfully ran a job on a compute node.
+    - You have now successfully run a job on a compute node.
 
 
 
@@ -206,7 +206,7 @@ scp -P 55890 -i /path/to/ssh/private/key <username>@login.kelvin.alces.network:/
 ```
 
 
-Directories and their contents can also be transferred by specifing a directory instead of a file and using `scp` with a `-r` flag (for recursive).
+Directories and their contents can also be transferred by specifying a directory instead of a file and using `scp` with a `-r` flag (for recursive).
 
 !!! note
 
@@ -222,4 +222,4 @@ For large amounts of data, instead of using the login nodes as shown above, plea
 
 !!! note
 
-    If you are transferring a large number of small files, it is recommended to first pack the files into an "archive" file using tools like zip or tar. For large data transfers it may also be worth looking into alternative methods such as `rsync` which allow file transfers to be stopped and restarted if required. For further support with large date transfers, please [contact us](https://www.ni-hpc.ac.uk/contact/){target=_blank}.
+    If you are transferring a large number of small files, it is recommended to first pack the files into an "archive" file using tools like zip or tar. For large data transfers it may also be worth looking into alternative methods such as `rsync` which allow file transfers to be stopped and restarted if required. For further support with large data transfers, please [contact us](https://www.ni-hpc.ac.uk/contact/){target=_blank}.
