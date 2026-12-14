@@ -2,7 +2,8 @@ site_name: NIHPC Documentation
 site_url: https://ni-hpc.github.io/nihpc-documentation/
 repo_url: https://github.com/NI-HPC/nihpc-documentation
 repo_name: NI-HPC/nihpc-documentation
-edit_uri: edit/main/docs/
+# Edit/view-source buttons are intentionally disabled.
+edit_uri: ""
 
 nav:
     - 'index.md'
@@ -37,8 +38,6 @@ theme:
     - content.tabs.link
     - content.code.annotate
     - content.code.copy
-    - content.action.edit
-    - content.action.view
   language: en
   palette:
     # "slates" (the previous value) is not a valid scheme, so the live site
