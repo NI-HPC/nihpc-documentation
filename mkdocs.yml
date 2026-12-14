@@ -1,8 +1,6 @@
 site_name: NIHPC Documentation
 site_url: https://ni-hpc.github.io/nihpc-documentation/
-repo_url: https://github.com/NI-HPC/nihpc-documentation
-repo_name: NI-HPC/nihpc-documentation
-# Edit/view-source buttons are intentionally disabled.
+# Repository link and edit/view-source buttons are intentionally disabled.
 edit_uri: ""
 
 nav:
